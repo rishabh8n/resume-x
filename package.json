@@ -1,0 +1,34 @@
+{
+  "name": "resume-platform",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:client": "bun --filter ./apps/client dev",
+    "dev:api": "bun --filter ./apps/api dev",
+    "dev": "concurrently \"bun --filter ./apps/client dev\" \"bun --filter ./apps/api dev\"",
+    "build:client": "bun --filter ./apps/client build",
+    "build:api": "bun --filter ./apps/api build",
+    "build": "bun --filter ./apps/client build && bun --filter ./apps/api build",
+    "lint": "bun --filter '*' lint",
+    "lint:fix": "bun --filter '*' lint:fix",
+    "format": "prettier --write .",
+    "check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "concurrently": "^9.2.1",
+    "eslint": "^10.0.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "prettier": "^3.8.1"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
