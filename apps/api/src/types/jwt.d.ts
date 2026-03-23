@@ -8,7 +8,7 @@ export interface JwtAccessPayload {
 
 export interface JwtRefreshPayload {
   userId: string;
-  tokenVersion: string; // Unique ID for the refresh token
+  tokenId: string; // Unique ID for the refresh token
   iat?: number;
   exp?: number;
 }

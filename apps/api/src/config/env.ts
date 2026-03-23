@@ -38,7 +38,12 @@ const envSchema = z.object({
   S3_BUCKET: z.string().optional(),
 
   // App
-  APP_URL: z.string().default('http://localhost:3000'),
+  APP_URL: z.string().default('http://localhost:5173'),
+  API_BASE_URL: z.string().default('http://localhost:8000'),
+
+  // Google OAuth
+  GOOGLE_CLIENT_ID: z.string().optional(),
+  GOOGLE_CLIENT_SECRET: z.string().optional(),
 });
 
 const parsed = envSchema.safeParse(process.env);
