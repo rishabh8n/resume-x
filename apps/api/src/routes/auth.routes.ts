@@ -17,6 +17,8 @@ import {
   resendVerificationEmail,
   changePassword,
   googleAuth,
+  googleCallback,
+  oauthCodeExchange,
 } from '@/controllers/auth.controller';
 
 export const authRouter: Router = Router();
@@ -28,8 +30,10 @@ authRouter.post('/forgot-password', authRateLimit, forgotPassword);
 authRouter.post('/refresh', refreshToken);
 authRouter.post('/reset-password', authRateLimit, resetPassword);
 authRouter.get('/verify-email/:token', authRateLimit, verifyEmail);
-authRouter.post('/google', authRateLimit, googleAuth);
 authRouter.post('/resend-verification-email', authRateLimit, resendVerificationEmail);
+authRouter.post('/google', googleAuth);
+authRouter.get('/google/callback', googleCallback);
+authRouter.get('/oauth/exchange', authRateLimit, oauthCodeExchange);
 
 // Protected routes
 authRouter.post('/logout', authenticate, logout);
