@@ -454,6 +454,8 @@ export const googleCallback: RequestHandler = asyncHandler(async (req, res, next
       lastName: googleProfile.lastName,
       isEmailVerified: true,
       avatarUrl: googleProfile.avatarUrl,
+      oauthProvider: 'google',
+      oauthId: googleProfile.id,
     });
   }
 

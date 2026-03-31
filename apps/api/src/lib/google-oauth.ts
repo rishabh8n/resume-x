@@ -51,7 +51,8 @@ export function buildGoogleAuthUrl(state: string): string {
     response_type: 'code',
     scope: 'openid email profile',
     access_type: 'offline',
-    prompt: 'consent',
+    // prompt: 'consent',
+    include_granted_scopes: 'true',
     state,
   });
 
