@@ -6,9 +6,11 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 
 import { env } from './config/env';
-import { authRouter } from './routes/auth.routes';
 import { notFoundHandler } from './middleware/not-found';
 import { errorHandler } from './middleware/error-handler';
+import { authRouter } from './routes/auth.routes';
+import { userRouter } from './routes/user.routes';
+import { projectRouter } from './routes/project.routes';
 
 export function createApp(): Application {
   const app = express();
@@ -35,6 +37,8 @@ export function createApp(): Application {
 
   // routes
   app.use('/api/v1/auth', authRouter);
+  app.use('/api/v1/user', userRouter);
+  app.use('/api/v1/project', projectRouter);
 
   // error handling
   app.use(notFoundHandler);
