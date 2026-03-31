@@ -6,13 +6,13 @@ import type { AuthUser } from 'shared';
 interface AuthState {
   user: AuthUser | null;
   setUser: (user: AuthUser) => void;
-  logout: () => void;
+  clearAuth: () => void;
 }
 
 export const useAuthStore = create<AuthState>()(
   immer((set) => ({
     user: null,
     setUser: (user) => set({ user }),
-    logout: () => set({ user: null }),
+    clearAuth: () => set({ user: null }),
   })),
 );
