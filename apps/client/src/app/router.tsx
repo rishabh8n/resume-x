@@ -1,5 +1,5 @@
 import { createBrowserRouter } from 'react-router';
-import Home from './routes/home';
+import HomePage from './routes/home';
 import ErrorRoute from './routes/error';
 import NotFoundRoute from './routes/not-found';
 import LoginPage from './routes/auth/LoginPage';
@@ -13,7 +13,7 @@ import CallbackPage from './routes/auth/CallbackPage';
 export const router = createBrowserRouter([
   {
     path: '/',
-    element: <Home />,
+    element: <HomePage />,
     errorElement: <ErrorRoute />,
   },
   {
