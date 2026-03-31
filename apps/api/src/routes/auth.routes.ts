@@ -31,7 +31,7 @@ authRouter.post('/refresh', refreshToken);
 authRouter.post('/reset-password', authRateLimit, resetPassword);
 authRouter.get('/verify-email/:token', authRateLimit, verifyEmail);
 authRouter.post('/resend-verification-email', authRateLimit, resendVerificationEmail);
-authRouter.post('/google', googleAuth);
+authRouter.get('/google', googleAuth);
 authRouter.get('/google/callback', googleCallback);
 authRouter.get('/oauth/exchange', authRateLimit, oauthCodeExchange);
 

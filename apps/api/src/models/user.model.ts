@@ -36,7 +36,6 @@ const userSchema = new Schema<IUSer, IUserModel>(
     email: {
       type: String,
       required: true,
-      unique: true,
       lowercase: true,
       trim: true,
       maxLength: 254,
@@ -137,7 +136,7 @@ userSchema.methods.comparePassword = async function (password: string): Promise<
 
 // Static methods
 userSchema.statics.findByEmail = function (email: string): Promise<IUSer | null> {
-  return this.findOne({ email: email.toLowerCase().trim() }).select('+passwordHash');
+  return this.findOne({ email: email.toLowerCase().trim() }).select('+passwordHash +refreshTokens');
 };
 
 // Pre-save hook to hash password if modified

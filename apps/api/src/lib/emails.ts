@@ -57,7 +57,7 @@ function baseLayout(title: string, body: string): string {
 }
 
 export async function sendVerificationEmail(to: string, token: string): Promise<void> {
-  const url = `${env.APP_URL}/verify-email?token=${token}`;
+  const url = `${env.APP_URL}/auth/verify-email?token=${token}`;
   const html = baseLayout(
     'Verify your email',
     `<p>Welcome to <strong>ResumeAI</strong>! Please verify your email address to get started.</p>
@@ -74,7 +74,7 @@ export async function sendVerificationEmail(to: string, token: string): Promise<
 }
 
 export async function sendPasswordResetEmail(to: string, token: string): Promise<void> {
-  const url = `${env.APP_URL}/reset-password?token=${token}`;
+  const url = `${env.APP_URL}/auth/reset-password?token=${token}`;
   const html = baseLayout(
     'Reset your password',
     `<p>We received a request to reset your password. Click the button below to proceed.</p>

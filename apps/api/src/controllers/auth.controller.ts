@@ -96,6 +96,13 @@ export const register: RequestHandler = asyncHandler(async (req, res) => {
     tokenId: generateSecureToken(),
   });
 
+  user.refreshTokens.push(refreshToken);
+  if (user.refreshTokens.length > env.MAX_REFRESH_TOKENS) {
+    user.refreshTokens = user.refreshTokens.slice(-env.MAX_REFRESH_TOKENS); // Keep only the most recent tokens
+  }
+
+  await user.save();
+
   setAuthCookies(res, accessToken, refreshToken);
 
   res.status(201).json(
@@ -115,7 +122,7 @@ export const login: RequestHandler = asyncHandler(async (req, res) => {
   const user = await User.findByEmail(email);
 
   if (!user || !(await user.comparePassword(password))) {
-    throw AppError.unauthorized('Invalid email or password');
+    throw AppError.badRequest('Invalid email or password');
   }
 
   const accessToken = signAccessToken({
@@ -182,7 +189,7 @@ export const refreshToken: RequestHandler = asyncHandler(async (req, res) => {
     throw AppError.unauthorized('Invalid refresh token');
   }
 
-  const user = await User.findById(payload.userId);
+  const user = await User.findById(payload.userId).select('+refreshTokens');
   if (!user || !user.refreshTokens.includes(req.cookies.refreshToken)) {
     throw AppError.unauthorized('Invalid refresh token');
   }
@@ -258,7 +265,7 @@ export const resetPassword: RequestHandler = asyncHandler(async (req, res) => {
   const user = await User.findOne({
     passwordResetToken: token,
     passwordResetExpires: { $gt: new Date() },
-  }).select('+passwordResetToken +passwordResetExpires');
+  }).select('+passwordResetToken +passwordResetExpires +passwordHash');
 
   if (!user) {
     throw AppError.badRequest('Invalid or expired password reset token');
@@ -285,11 +292,13 @@ export const getMe: RequestHandler = asyncHandler(async (req, res) => {
     throw AppError.notFound('User not found');
   }
 
-  res.status(200).json(ApiResponse(toPublicUser(user), 'User profile retrieved successfully'));
+  res
+    .status(200)
+    .json(ApiResponse({ user: toPublicUser(user) }, 'User profile retrieved successfully'));
 });
 
 export const verifyEmail: RequestHandler = asyncHandler(async (req, res) => {
-  const { token } = req.query;
+  const { token } = req.params as { token: string };
 
   if (typeof token !== 'string') {
     throw AppError.badRequest('Verification token is required');
@@ -408,12 +417,12 @@ export const googleAuth: RequestHandler = asyncHandler(async (req, res, next) =>
 export const googleCallback: RequestHandler = asyncHandler(async (req, res, next) => {
   const { code, state, error: googleError } = req.query as Record<string, string | undefined>;
   if (googleError) {
-    res.redirect(`${env.APP_URL}/login?error=ouath_denied`);
+    res.redirect(`${env.APP_URL}/auth/callback?error=oauth_denied`);
     return;
   }
 
   if (!code || !state) {
-    res.redirect(`${env.APP_URL}/login?error=invalid_oauth_response`);
+    res.redirect(`${env.APP_URL}/auth/callback?error=invalid_oauth_response`);
     return;
   }
 
@@ -421,13 +430,13 @@ export const googleCallback: RequestHandler = asyncHandler(async (req, res, next
   res.clearCookie('oauth_state', { path: '/api/v1/auth/google/callback' });
 
   if (!cookieState || cookieState !== state) {
-    res.redirect(`${env.APP_URL}/login?error=oauth_state_mismatch`);
+    res.redirect(`${env.APP_URL}/auth/callback?error=oauth_state_mismatch`);
     return;
   }
 
   const stateValid = await verifyAndConsumeState(state);
   if (!stateValid) {
-    res.redirect(`${env.APP_URL}/login?error=oauth_state_expired`);
+    res.redirect(`${env.APP_URL}/auth/callback?error=oauth_state_expired`);
     return;
   }
 
@@ -479,7 +488,7 @@ export const oauthCodeExchange: RequestHandler = asyncHandler(async (req, res) =
   if (!payload) {
     throw AppError.badRequest('Invalid or expired authorization code');
   }
-  const user = await User.findById(payload.userId);
+  const user = await User.findById(payload.userId).select('+refreshTokens');
   if (!user) {
     throw AppError.notFound('User not found');
   }
