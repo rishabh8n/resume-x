@@ -205,6 +205,7 @@ export const refreshToken: RequestHandler = asyncHandler(async (req, res) => {
     tokenId: generateSecureToken(),
   });
 
+  // TODO: handle concurrency issue
   // Replace old refresh token with new one
   user.refreshTokens = user.refreshTokens.filter((token) => token !== req.cookies.refreshToken);
   user.refreshTokens.push(newRefreshToken);

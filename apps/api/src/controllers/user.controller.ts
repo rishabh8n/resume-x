@@ -35,11 +35,10 @@ export const updateUserProfile: RequestHandler = asyncHandler(async (req, res) =
     throw AppError.unauthorized('User not authenticated');
   }
   const profileInput = req.body as ProfileInput;
-
   const profile = await Profile.findOneAndUpdate(
     { userId },
     { $set: profileInput },
-    { new: true, upsert: true, runValidators: true },
+    { returnDocument: 'after', upsert: true, runValidators: true },
   );
 
   if (!profile) throw AppError.notFound('Profile not found');

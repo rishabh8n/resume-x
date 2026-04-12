@@ -14,7 +14,7 @@ export const profileSchema = z.object({
   location: z.string().max(100).optional(),
   phone: z.string().max(20).optional(),
   email: z.email('Invalid email address').optional().or(z.literal('')),
-  linkedIn: z.url('Invalid URL').optional().or(z.literal('')),
+  linkedin: z.url('Invalid URL').optional().or(z.literal('')),
   github: z.url('Invalid URL').optional().or(z.literal('')),
   website: z.url('Invalid URL').optional().or(z.literal('')),
 });
@@ -27,7 +27,7 @@ export const skillSchema = z.object({
     .string()
     .min(1, 'Skill name is required')
     .max(60, 'Skill name must be less than 60 characters'),
-  proficiency: z.enum(['beginner', 'intermediate', 'advanced', 'expert']).optional(),
+  proficiency: z.enum(['Beginner', 'Intermediate', 'Advanced', 'Expert']).optional(),
   category: z.string().max(50).optional(),
 });
 

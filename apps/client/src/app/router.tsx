@@ -9,6 +9,10 @@ import { ResetPasswordPage } from './routes/auth/ResetPasswordPage';
 import { VerifyEmailPage } from './routes/auth/VerifyEmailPage';
 import RedirectAuthenticated from '@/components/RedirectAuthenticated';
 import CallbackPage from './routes/auth/CallbackPage';
+import ProtectedRoute from '@/components/ProtectedRoute';
+import ProfilePage from './routes/dashboard/ProfilePage';
+import SkillsPage from './routes/dashboard/SkillsPage';
+import ProjectPage from './routes/dashboard/ProjectPage';
 
 export const router = createBrowserRouter([
   {
@@ -51,6 +55,28 @@ export const router = createBrowserRouter([
       {
         path: 'callback',
         element: <CallbackPage />,
+      },
+    ],
+  },
+  {
+    element: <ProtectedRoute />,
+    children: [
+      // Add protected routes here
+      {
+        path: '/dashboard',
+        element: <div>Dashboard</div>,
+      },
+      {
+        path: '/profile',
+        element: <ProfilePage />,
+      },
+      {
+        path: '/skills',
+        element: <SkillsPage />,
+      },
+      {
+        path: '/projects',
+        element: <ProjectPage />,
       },
     ],
   },
